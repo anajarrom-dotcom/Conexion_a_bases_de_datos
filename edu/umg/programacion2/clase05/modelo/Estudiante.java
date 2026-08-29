@@ -14,6 +14,8 @@ public class Estudiante {
     private int id;
     private String nombre;
     private String carnet;
+    private int activo;
+    private String tipo;
 
     public Estudiante(int id, String nombre, String carnet) {
         this.id = id;
@@ -23,9 +25,18 @@ public class Estudiante {
 
     // Constructor de conveniencia para cuando todavia no existe en la base de
     // datos (por eso id = 0: MySQL le va a asignar el id real al insertarlo).
-    public Estudiante(String nombre, String carnet) {
-        this(0, nombre, carnet);
+    public Estudiante(String nombre, String carnet, int activo, String tipo) {
+        this(0, nombre, carnet, activo,tipo);
     }
+    
+    public Estudiante(int id, String nombre, String carnet, int activo, String tipo) {
+		super();
+		this.id = id;
+		this.nombre = nombre;
+		this.carnet = carnet;
+		this.activo = activo;
+		this.tipo = tipo;
+	}
 
     public int getId() {
         return id;
@@ -43,7 +54,24 @@ public class Estudiante {
         return carnet;
     }
 
-    @Override
+    
+    public int getActivo() {
+		return activo;
+	}
+
+	public void setActivo(int activo) {
+		this.activo = activo;
+	}
+
+	public String getTipo() {
+		return tipo;
+	}
+
+	public void setTipo(String tipo) {
+		this.tipo = tipo;
+	}
+
+	@Override
     public String toString() {
         return String.format("[%d] %s - carnet %s", id, nombre, carnet);
     }
