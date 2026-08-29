@@ -31,13 +31,14 @@ public class EstudianteDAO {
 
     // 1. CREATE: inserta un estudiante nuevo y retorna el id que le asigno MySQL.
     public int crear(Estudiante estudiante) throws SQLException {
-        String sql = "INSERT INTO estudiantes (nombre, carnet) VALUES (?, ?)";
+    	String sql = "INSERT INTO estudiantes (nombre, carnet, email, tipo, activo) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
              PreparedStatement statement = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            statement.setString(1, estudiante.getNombre());
-            statement.setString(2, estudiante.getCarnet());
+        	statement.setString(3, estudiante.getEmail());
+        	statement.setString(4, estudiante.getTipo());
+        	statement.setInt(5, estudiante.getActivo());
             statement.executeUpdate();
 
             // IMPORTANTE: RETURN_GENERATED_KEYS + getGeneratedKeys() es como se
